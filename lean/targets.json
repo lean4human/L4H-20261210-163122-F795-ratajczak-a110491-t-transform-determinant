@@ -24,6 +24,30 @@
           "value": "该猜想将 A093178 的 T 变换中每个阶数的行列式与独立定义的数列 A110491 的相应项联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The first tested order is one and uses b(1) and a(0). The recurrence begins at m equal to zero after its two initial branches, and the matrix diagonal uses the second branch.",
+        "correspondence": {
+          "conclusion": "At each positive order the determinant is the A110491 term whose index is the order minus one. The frozen proposition states this equality in the proof direction.",
+          "correspondence": "Set the order equal to m plus one for a natural m, and shift both Fin values by one. The two matrix branches and the independently recursive output sequence then agree with the original source.",
+          "definitions": "The A093178 link specifies the positive-index parity rule. A110491 DATA, OFFSET and Mathar’s FORMULA entry specify the initial values and recurrence. The matrix uses the exact one-based source branches.",
+          "hypotheses": "The matrix order is a positive integer, and the row and column indices lie between one and the order. The two integer sequences are fixed by the cited source definitions.",
+          "reviewer": "site-review-TKIXSE5IZv1WYUEtU6pCUpA7CHqrRdC5yYmX2036Izg",
+          "scope": "The dated comment presents a single determinant identity over all positive orders. The source entry also supplies data and formulas for A110491, and the later fixed theorem answers the complete conjecture.",
+          "source_statement": "OEIS A110491 COMMENTS, line 202 of the archived HTML, is the original dated T-transform conjecture and gives both branches of its matrix definition."
+        },
+        "dependencies": "The registered Lean file imports the Mathlib determinant module and defines both sequences and the matrix locally. The fixed Trureturing solution is imported only by the separate Solution.lean.",
+        "domains": "Lean uses natural indices and integer values, with both matrix indices given by Fin of the positive order. Source and target include exactly the same positive orders.",
+        "evidence": {
+          "audit_sha256": "f446932e4c370f18f62c1030474c8c53ee197a0ae3e47fe971eb60c5b49dd98b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41c91102c2b8d155e23c0720e822c2c29b98be0c09184f497f2dd982c6327099"
+        },
+        "nonvacuity": "Every natural m gives a concrete finite integer matrix and a defined output term. At order one the single entry and the output term both equal one.",
+        "preparer": "site-publication-ca352df1b63bad612213fcc46b1396143c164dce",
+        "reviewer": "site-review-TKIXSE5IZv1WYUEtU6pCUpA7CHqrRdC5yYmX2036Izg",
+        "source_sha256": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47",
+        "target_digest": "bcfe2fcfcf2a9fcc920bd9c34b4d5770ae4d648cec5362a04a57eb6243c14d18"
+      },
       "source": {
         "authors": [
           "Lechoslaw Ratajczak"
@@ -34,7 +58,7 @@
         "revision": "ca352df1b63bad612213fcc46b1396143c164dce",
         "sha256": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcfe2fcfcf2a9fcc920bd9c34b4d5770ae4d648cec5362a04a57eb6243c14d18"
     }
   }
