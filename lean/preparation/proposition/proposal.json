@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b$ be OEIS A093178 on the positive integers. For each $r\\ge 1$, set $b(r)=1$ if $r$ is even and $b(r)=r$ if $r$ is odd.",
+      "id": "input-sequence",
+      "lean_fragment": "def RatajczakA110491.sourceB (r : ℕ) : ℤ := if Even r then 1 else r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a$ for OEIS A110491, the integer sequence determined by\n\n$$\na(0)=1,\\qquad a(1)=2,\\qquad\na(m+2)=2a(m+1)+4(m+1)m\\,a(m)\\quad(m\\ge 0).\n$$",
+      "id": "output-sequence",
+      "lean_fragment": "def RatajczakA110491.sourceA : ℕ → ℤ\n  | 0 => 1\n  | 1 => 2\n  | m + 2 =>\n      2 * RatajczakA110491.sourceA (m + 1) + 4 * (m + 1 : ℕ) * (m : ℕ) * RatajczakA110491.sourceA m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $M_n$ be the $n\\times n$ integer matrix with entries indexed by $1\\le i,j\\le n$ and defined by\n\n$$\n(M_n)_{ij}=\\begin{cases}\nb(2j), & i>j,\\\\\nb(i+j-1), & i\\le j.\n\\end{cases}\n$$",
+      "id": "matrix-entries",
+      "lean_fragment": "def RatajczakA110491.sourceMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  let i1 := i.val + 1\n  let j1 := j.val + 1\n  if i1 > j1 then RatajczakA110491.sourceB (2 * j1) else RatajczakA110491.sourceB (i1 + j1 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ratajczak conjectured that $\\det(M_n)=a(n-1)$ for every $n\\ge 1$.",
+      "id": "determinant-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, (RatajczakA110491.sourceMatrix (m + 1)).det = RatajczakA110491.sourceA m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca352df1b63bad612213fcc46b1396143c164dce",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition fixes both matrix branches, the order-two recurrence, and the index shift from positive matrix order to the zero-based sequence. The pinned Trureturing theorem gives a proof of this proposition.",
+      "credit": "Lechoslaw Ratajczak posed the conjecture on 4 August 2021. Paul Barry contributed A110491 and R. J. Mathar supplied its recurrence. The cited Trureturing declaration supplies the later Lean proof.",
+      "motivation": "The conjecture relates the determinants of a parity-dependent family of integer matrices to the independently defined sequence A110491 at every positive order.",
+      "statement": "For each integer $n\\ge 1$, let $M_n$ be the $n\\times n$ integer matrix with entries indexed by $1\\le i,j\\le n$ and defined by\n\n$$\n(M_n)_{ij}=\\begin{cases}\nb(2j), & i>j,\\\\\nb(i+j-1), & i\\le j.\n\\end{cases}\n$$\n\nRatajczak conjectured that $\\det(M_n)=a(n-1)$ for every $n\\ge 1$.",
+      "title": "Ratajczak’s T-transform determinant conjecture for OEIS A110491"
+    },
+    "zh": {
+      "contribution": "所登记命题固定矩阵的两个分支、二阶递推和从正矩阵阶数到零起始数列下标的换算。固定版本的 Trureturing 定理证明了这个命题。",
+      "credit": "Lechoslaw Ratajczak 于 2021 年 8 月 4 日提出猜想。Paul Barry 提交 A110491 条目，R. J. Mathar 给出递推式。所引 Trureturing 声明给出后续 Lean 证明。",
+      "motivation": "这项猜想把一族由下标奇偶性决定矩阵元的整数矩阵的行列式，与独立定义的 A110491 数列逐项对应，覆盖每个正阶数。",
+      "statement": "对每个正整数 $n$，令 $M_n$ 为 $n\\times n$ 整数矩阵，行列下标满足 $1\\le i,j\\le n$，其矩阵元定义如下。\n\n$$\n(M_n)_{ij}=\\begin{cases}\nb(2j), & i>j,\\\\\nb(i+j-1), & i\\le j.\n\\end{cases}\n$$\n\nRatajczak 猜想对每个 $n\\ge 1$ 都有 $\\det(M_n)=a(n-1)$。",
+      "title": "Ratajczak 关于 OEIS A110491 的 T 变换行列式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163122-F795-ratajczak-a110491-t-transform-determinant",
+  "review_scope": {
+    "boundary_cases": "The first tested order is one and uses b(1) and a(0). The recurrence begins at m equal to zero after its two initial branches, and the matrix diagonal uses the second branch.",
+    "correspondence": {
+      "conclusion": "At each positive order the determinant is the A110491 term whose index is the order minus one. The frozen proposition states this equality in the proof direction.",
+      "correspondence": "Set the order equal to m plus one for a natural m, and shift both Fin values by one. The two matrix branches and the independently recursive output sequence then agree with the original source.",
+      "definitions": "The A093178 link specifies the positive-index parity rule. A110491 DATA, OFFSET and Mathar’s FORMULA entry specify the initial values and recurrence. The matrix uses the exact one-based source branches.",
+      "hypotheses": "The matrix order is a positive integer, and the row and column indices lie between one and the order. The two integer sequences are fixed by the cited source definitions.",
+      "reviewer": "site-review-TKIXSE5IZv1WYUEtU6pCUpA7CHqrRdC5yYmX2036Izg",
+      "scope": "The dated comment presents a single determinant identity over all positive orders. The source entry also supplies data and formulas for A110491, and the later fixed theorem answers the complete conjecture.",
+      "source_statement": "OEIS A110491 COMMENTS, line 202 of the archived HTML, is the original dated T-transform conjecture and gives both branches of its matrix definition."
+    },
+    "dependencies": "The registered Lean file imports the Mathlib determinant module and defines both sequences and the matrix locally. The fixed Trureturing solution is imported only by the separate Solution.lean.",
+    "domains": "Lean uses natural indices and integer values, with both matrix indices given by Fin of the positive order. Source and target include exactly the same positive orders.",
+    "nonvacuity": "Every natural m gives a concrete finite integer matrix and a defined output term. At order one the single entry and the output term both equal one.",
+    "preparer": "site-publication-ca352df1b63bad612213fcc46b1396143c164dce",
+    "reviewer": "site-review-TKIXSE5IZv1WYUEtU6pCUpA7CHqrRdC5yYmX2036Izg",
+    "source_sha256": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47",
+    "target_digest": "bcfe2fcfcf2a9fcc920bd9c34b4d5770ae4d648cec5362a04a57eb6243c14d18"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lechoslaw Ratajczak"
+    ],
+    "locator": "OEIS A110491, COMMENTS, Ratajczak’s 4 August 2021 comment beginning “Conjecture: {a(n-1), n>=1} is the T-transform of A093178”.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry contributed OEIS A110491. R. J. Mathar recorded its recurrence on 20 September 2012. Lechoslaw Ratajczak proposed the T-transform identity on 4 August 2021. The cited Trureturing theorem proves the identity for all positive matrix orders.",
+    "revision": "ca352df1b63bad612213fcc46b1396143c164dce",
+    "sha256": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47"
+  },
+  "source_digest": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47",
+  "sources": {
+    "README.md": {
+      "sha256": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- A093178 at positive input indices. -/\ndef RatajczakA110491.sourceB (r : ℕ) : ℤ := if Even r then 1 else r\n\n/-- A110491 given by its initial values and recurrence. -/\ndef RatajczakA110491.sourceA : ℕ → ℤ\n  | 0 => 1\n  | 1 => 2\n  | m + 2 =>\n      2 * RatajczakA110491.sourceA (m + 1) + 4 * (m + 1 : ℕ) * (m : ℕ) * RatajczakA110491.sourceA m\n\n/-- The integer matrix of the T-transform with one-based row and column indices. -/\ndef RatajczakA110491.sourceMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  let i1 := i.val + 1\n  let j1 := j.val + 1\n  if i1 > j1 then RatajczakA110491.sourceB (2 * j1) else RatajczakA110491.sourceB (i1 + j1 - 1)\n\n/-- Ratajczak's determinant identity at every positive matrix order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, (RatajczakA110491.sourceMatrix (m + 1)).det = RatajczakA110491.sourceA m\n",
+    "state": "preparing",
+    "target_digest": "bcfe2fcfcf2a9fcc920bd9c34b4d5770ae4d648cec5362a04a57eb6243c14d18"
+  },
+  "target_id": "proposition"
+}
