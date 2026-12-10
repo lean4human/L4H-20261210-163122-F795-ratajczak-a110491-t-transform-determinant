@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163122-F795-ratajczak-a110491-t-transform-determinant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $M_n$ be the $n\\times n$ integer matrix with entries indexed by $1\\le i,j\\le n$ and defined by\n\n$$\n(M_n)_{ij}=\\begin{cases}\nb(2j), & i>j,\\\\\nb(i+j-1), & i\\le j.\n\\end{cases}\n$$\n\nRatajczak conjectured that $\\det(M_n)=a(n-1)$ for every $n\\ge 1$.",
+          "title": "Ratajczak’s T-transform determinant conjecture for OEIS A110491",
+          "value": "The conjecture identifies every determinant in the T-transform of A093178 with a term of the independently specified sequence A110491."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $M_n$ 为 $n\\times n$ 整数矩阵，行列下标满足 $1\\le i,j\\le n$，其矩阵元定义如下。\n\n$$\n(M_n)_{ij}=\\begin{cases}\nb(2j), & i>j,\\\\\nb(i+j-1), & i\\le j.\n\\end{cases}\n$$\n\nRatajczak 猜想对每个 $n\\ge 1$ 都有 $\\det(M_n)=a(n-1)$。",
+          "title": "Ratajczak 关于 OEIS A110491 的 T 变换行列式猜想",
+          "value": "该猜想将 A093178 的 T 变换中每个阶数的行列式与独立定义的数列 A110491 的相应项联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lechoslaw Ratajczak"
+        ],
+        "locator": "OEIS A110491, COMMENTS, Ratajczak’s 4 August 2021 comment beginning “Conjecture: {a(n-1), n>=1} is the T-transform of A093178”.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry contributed OEIS A110491. R. J. Mathar recorded its recurrence on 20 September 2012. Lechoslaw Ratajczak proposed the T-transform identity on 4 August 2021. The cited Trureturing theorem proves the identity for all positive matrix orders.",
+        "revision": "ca352df1b63bad612213fcc46b1396143c164dce",
+        "sha256": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47"
+      },
+      "state": "preparing",
+      "target_digest": "bcfe2fcfcf2a9fcc920bd9c34b4d5770ae4d648cec5362a04a57eb6243c14d18"
+    }
+  }
 }
