@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At r equal to one the odd rule gives 1. At r equal to two the even rule also gives 1. The smallest branch argument realized in a matrix is one.",
+      "clause": "input-sequence",
+      "conclusion": "Each matrix entry reads the specified term of A093178 at the branch index determined by the comment.",
+      "definitions": "The test Even r returns the integer 1 on even inputs. The alternative is r coerced from a natural number to an integer, as specified by A093178.",
+      "dependencies": "The A093178 title embedded in the original comment gives the parity rule. The Lean definition uses natural parity and integer coercion.",
+      "hypotheses": "The source domain condition r at least 1 is met by 2 times j and by i plus j minus 1 when the matrix indices start at one.",
+      "nonvacuity": "The odd and even tests both occur among actual matrices. Order one uses input index one and order two uses input index two.",
+      "quantifiers": "The input sequence is evaluated at every positive integer r. The Lean definition takes a natural r, and each index used by the matrix is positive.",
+      "scope_and_credit": "Ratajczak selected A093178 as the input sequence in the dated conjecture. The parity formula is credited to its linked OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two initial values are separate branches. At m equal to zero the second coefficient vanishes and the first recurrence value is a(2) equal to 4.",
+      "clause": "output-sequence",
+      "conclusion": "Moving the two predecessor terms to the right gives coefficients 2 and 4 times (m plus one) times m. These are the coefficients in sourceA.",
+      "definitions": "The frozen target specifies a as an integer sequence with values 1 and 2 at indices zero and one, followed by Mathar’s second-order recurrence.",
+      "dependencies": "The two starting values come from DATA and OFFSET. Mathar’s FORMULA entry supplies the recurrence used by the Lean definition.",
+      "hypotheses": "The recurrence domain is m at least zero. Substituting m plus two for the original recurrence index makes both predecessor indices natural.",
+      "nonvacuity": "The initial values and two lower indices determine one integer sequence by recursion. Its displayed values start 1, 2, 4, 24.",
+      "quantifiers": "The source table starts at index zero. For every natural m the recurrence computes term m plus two from the preceding terms.",
+      "scope_and_credit": "Paul Barry contributed the A110491 entry in 2005. R. J. Mathar contributed the recurrence in 2012, and Ratajczak proposed the later determinant identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sole entry is b(1). For order two the pair (2,1) exercises the lower branch, and (2,2) uses b(3) from the second branch.",
+      "clause": "matrix-entries",
+      "conclusion": "For every valid pair of indices the Lean matrix returns the source entry. The strict comparison sends the diagonal to the second branch.",
+      "definitions": "The branch below the diagonal uses b at twice the column index. The diagonal and upper triangle use b at the sum of the two one-based indices minus one.",
+      "dependencies": "The sourceB definition supplies each integer entry, and the Fin values shifted by one give the row and column labels in the OEIS comment.",
+      "hypotheses": "Positive order and finite row and column indices supply the complete domain. The source defines the integer matrix using the fixed sequence A093178.",
+      "nonvacuity": "The matrix exists for every positive order. Order two already contains entries from both branches with well-defined positive sequence indices.",
+      "quantifiers": "Each positive n gives an integer square matrix. Row and column each range from one to n, obtained by adding one to the value of an index in Fin n.",
+      "scope_and_credit": "Both matrix branches and their order convention come from Ratajczak’s 4 August 2021 comment, which defines the T-transform used in this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to zero the target uses order one and the equality b(1) equals a(0), both of which are 1. The successor form covers all later orders.",
+      "clause": "determinant-identity",
+      "conclusion": "The target asserts the conjecture in the positive direction, determinant of sourceMatrix at order m plus one equals sourceA at m.",
+      "definitions": "The determinant is that of the specified integer matrix. The right side is the independently defined A110491 term at index m, which equals n minus one.",
+      "dependencies": "Matrix determinant is supplied by Mathlib. The local target draws its data from sourceB, sourceA and sourceMatrix, and the fixed theorem has the same statement.",
+      "hypotheses": "The positive-order condition is built into the successor size m plus one. The input sequence, output sequence and all matrix entries are fixed definitions.",
+      "nonvacuity": "The target has concrete instances at all positive orders. At order two the integer matrix has rows (1,1) and (1,3), giving determinant 2 and a(1) equal to 2.",
+      "quantifiers": "The comment asserts the equality at every n at least one. Every such n is uniquely m plus one for a natural m, which is the binder in the target.",
+      "scope_and_credit": "The conjecture belongs to Ratajczak’s dated comment. The later Trureturing result at the pinned revision proves the full all-orders equality and is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41c91102c2b8d155e23c0720e822c2c29b98be0c09184f497f2dd982c6327099",
+  "repository": "lean4human/L4H-20261210-163122-F795-ratajczak-a110491-t-transform-determinant",
+  "reviewer_operation": "site-review-TKIXSE5IZv1WYUEtU6pCUpA7CHqrRdC5yYmX2036Izg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original comment specifies a single all-orders T-transform identity, the input sequence, the determinant and the two matrix branches. The link title fixes the input parity rule. A110491 DATA and OFFSET fix the two initial terms, and Mathar’s FORMULA entry fixes the independent recurrence. The four anchored clauses account for these definitions and the universal equality. Positive order n corresponds bijectively to natural m through n equal to m plus one. The archived OEIS entry contains one independently posed conjecture.",
+  "source_digest": "ef60e21319fee384104d0bea42fbae03620b33ac43e077aad9d2ebb66e34bf47",
+  "target_id": "proposition"
+}
